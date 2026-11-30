@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
-# Export MintPy results to GeoTIFF and clip them to the exact polygon.
-# Run from the MintPy folder. Usage: bash 03_export_and_clip.sh /path/to/polygon.geojson [out_dir]
+# Usage: bash /path/to/repo/scripts/03_export_and_clip.sh polygon.geojson [out_dir]
 set -euo pipefail
-POLY="$(realpath "${1:?path to polygon.geojson}")"
-OUT="${2:-$HOME/isfahan/figures}"
+
+POLY="${1:?Supply the path to the EPSG:4326 polygon GeoJSON.}"
+OUT="${2:-$HOME/Isfahan/figures}"
+
 mkdir -p "$OUT"
 
-save_gdal.py velocity.h5          -o "$OUT/velocity.tif"
+save_gdal.py velocity.h5 -d velocity -o "$OUT/velocity.tif"
 save_gdal.py temporalCoherence.h5 -o "$OUT/tempcoh.tif"
 
-cd "$OUT"
-gdalwarp -cutline "$POLY" -cutline_srs EPSG:4326 -crop_to_cutline -dstnodata -9999 velocity.tif velocity_polygon.tif
-gdalwarp -cutline "$POLY" -cutline_srs EPSG:4326 -crop_to_cutline -dstnodata -9999 tempcoh.tif  tempcoh_polygon.tif
+gdalwarp -overwrite -cutline "$POLY" -cutline_srs EPSG:4326 \
+  -crop_to_cutline -dstnodata -9999 \
+  "$OUT/velocity.tif" "$OUT/velocity_polygon.tif"
 
-gdalinfo -stats -mm velocity_polygon.tif
+gdalwarp -overwrite -cutline "$POLY" -cutline_srs EPSG:4326 \
+  -crop_to_cutline -dstnodata -9999 \
+  "$OUT/tempcoh.tif" "$OUT/tempcoh_polygon.tif"
+
+echo "Unmasked velocity statistics, in the exported raster's units:"
+gdalinfo -stats -mm "$OUT/velocity_polygon.tif"
