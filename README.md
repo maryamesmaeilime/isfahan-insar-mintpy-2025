@@ -14,9 +14,16 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 
 ## Key results
 
-- Over the processed scene (about 84 × 62 km, 80 m pixels), LOS velocity relative to the reference pixel ranges from **-11.7 to +7.2 cm/yr**, with a mean of **-3.9 cm/yr** and a standard deviation of **2.3 cm/yr** (all valid pixels, no coherence mask applied to these statistics).
-- The strongest negative (away-from-satellite) signal is a broad, smooth area in the **north** of the scene, with smaller negative patches in the centre-west. Positive values dominate the **southern mountainous areas** and parts of the east.
-- Because velocities are relative to one reference pixel, the scene-wide negative mean mainly reflects the reference choice and possible atmospheric/orbital contributions (no tropospheric correction applied); it is **not** interpreted as regional subsidence.
+- In the **clipped velocity raster**, LOS velocity ranges from **−11.7 to
+  +7.2 cm/year**, with a mean of **−3.9 cm/year** and a standard deviation of
+  **2.3 cm/year**. These statistics describe all valid pixels in the clipped
+  raster; **they do not use the temporal coherence mask** shown in the figure.
+- The velocity map shows a broad negative LOS signal in the north and smaller
+  negative patches in the centre-west. These are candidates for follow-up,
+  not confirmed ground deformation.
+- The interferogram network is not fully connected, so the full-stack
+  velocity is exploratory. The scene-wide mean is relative to Sofeh and
+  should not be interpreted as a regional subsidence rate.
 - Velocities are estimated from a short, partly disconnected record, so they are indicative only (see Limitations).
 
 <p align="center">
