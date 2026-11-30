@@ -119,7 +119,6 @@ figures/     maps and plots
 Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, University of Florence.
 [LinkedIn / email]
 
-What still needs filling in (search for [ in the file):
 
 Satellite, orbit direction and track: it's in the HyP3 file names, or info.py inputs/ifgramStack.h5.
 Number of interferograms: also from info.py.
