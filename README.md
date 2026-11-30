@@ -29,14 +29,12 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 | Item | Value |
 |---|---|
 | Satellite | Sentinel-1A (C-band), ascending, path (relative orbit) 28, frame 102 |
-| Period | 30 Jan 2025 to 1 Jan 2026 |
-| Acquisitions | 21 dates |
-| Interferograms | 18 pairs (from `info.py inputs/ifgramStack.h5`) |
-| Pixel spacing / CRS | 80 m, WGS 84 / UTM zone 39N (EPSG:32639) |
-| Area | about 84 × 62 km around Isfahan |
-| Perpendicular baselines | about -185 to +125 m |
-| Spatial coherence of pairs | about 0.8 to 0.97 |
-| Processing | ASF HyP3 InSAR, [pixel spacing, e.g. 80 m] |
+| Period | 18 Jan 2025 to 13 Jan 2026 (continuously connected only from 10 Aug 2025) |
+| Acquisitions | 23 dates |
+| Interferograms | 18 pairs, all 12-day |
+| Pair perpendicular baselines | about -138 to +220 m |
+| Spatial coherence of pairs | about 0.79 to 0.98 |
+| Processing | ASF HyP3 InSAR, 80 m pixel spacing |
 | Software | MintPy 1.6.4, GDAL, rasterio, Python 3.14.10 |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
