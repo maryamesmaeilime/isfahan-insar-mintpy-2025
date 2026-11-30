@@ -11,7 +11,6 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 </p>
 <p align="center"><em>Cumulative LOS displacement (cm) from 30 Jan 2025 to 1 Jan 2026, relative to the reference pixel (black square). Negative = away from the satellite.</em></p>
 
-## Key results
 
 ## Key results
 
