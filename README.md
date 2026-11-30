@@ -117,7 +117,8 @@ figures/     maps and plots
 ## License and contact
 
 Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, University of Florence.
-[LinkedIn(https://www.linkedin.com/in/maryam-esmaeili-6753b6328/) / email(maryam.esmaeili@unifi.it)]
+- LinkedIn: [maryam-esmaeili](https://www.linkedin.com/in/maryam-esmaeili-6753b6328/)
+- Email: [maryam.esmaeili@unifi.it](mailto:maryam.esmaeili@unifi.it)
 
 
 Satellite, orbit direction and track: it's in the HyP3 file names, or info.py inputs/ifgramStack.h5.
