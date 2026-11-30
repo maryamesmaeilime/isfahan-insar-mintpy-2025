@@ -33,16 +33,14 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 
 ## Data
 
-| Item | Value |
+| Item | Description |
 |---|---|
-| Satellite | Sentinel-1A (C-band), ascending, path (relative orbit) 28, frame 102 |
-| Period | 18 Jan 2025 to 13 Jan 2026 (continuously connected only from 10 Aug 2025) |
-| Acquisitions | 21 dates |
-| Interferograms | 18 pairs, all 12-day |
-| Pair perpendicular baselines | about -138 to +220 m |
-| Spatial coherence of pairs | about 0.79 to 0.98 |
-| Processing | ASF HyP3 InSAR, 80 m pixel spacing |
-| Software | MintPy 1.6.4, GDAL 3.13.3, Python 3.14.10 |
+| Input | Sentinel-1A ascending interferograms from ASF HyP3 |
+| Input date range | 18 January 2025 to 13 January 2026 |
+| Interferograms | 18 input pairs, each with a 12-day separation |
+| Processing grid | 80 m pixel spacing, WGS 84 / UTM zone 39N |
+| Reference | Sofeh reference pixel; stability not independently verified |
+| Tropospheric correction | Not applied |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
