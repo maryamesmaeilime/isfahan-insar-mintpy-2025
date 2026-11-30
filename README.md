@@ -1,15 +1,15 @@
-# Ground movement in Isfahan from Sentinel-1 InSAR (MintPy)
+# Sentinel-1 InSAR ground-motion screening in Isfahan
 
-Small-baseline InSAR time-series analysis of line-of-sight (LOS) ground motion over
-Isfahan city and its surroundings, Iran, from **30 January 2025 to 1 January 2026**,
-using Sentinel-1 interferograms from ASF HyP3 and [MintPy](https://github.com/insarlab/MintPy).
-The repository contains the full, reproducible workflow plus a Python post-processing step
-(coherence masking, velocity classes, statistics).
+This project uses Sentinel-1 interferograms processed by ASF HyP3 and a
+small-baseline time-series workflow in MintPy to examine line-of-sight (LOS)
+ground motion in Isfahan, Iran. The workflow includes interferogram network
+checks, temporal coherence masking for display, and GeoTIFF export for QGIS.
 
-<p align="center">
-  <img src="figures/Cumulative_Displacement_Map.png" width="620" alt="Cumulative LOS displacement, 30 Jan 2025 to 1 Jan 2026">
-</p>
-<p align="center"><em>Cumulative LOS displacement (cm) from 30 Jan 2025 to 1 Jan 2026, relative to the reference pixel (black square). Negative = away from the satellite.</em></p>
+![Temporal coherence-masked LOS velocity map of Isfahan](figures/velocity_masked.png)
+
+*Exploratory LOS velocity (cm/year) relative to the Sofeh reference pixel.
+MintPy's temporal coherence mask was applied to this figure. Negative values
+indicate motion away from the satellite, not necessarily vertical subsidence.*
 
 
 ## Key results
