@@ -68,11 +68,12 @@ python scripts/04_stats_and_figures.py velocity_polygon.tif tempcoh_polygon.tif
 
 ## Limitations
 
-- One orbit direction only; no vertical/east-west decomposition.
-- No tropospheric correction, so atmospheric signals may remain in the time series.
-- Reference-point sensitivity [not yet quantified / tested with a second reference point].
-- No independent validation (GNSS or levelling) [or: compared with ...].
-- Seasonal signals (e.g. groundwater use) cannot be separated from long-term trends in about one year of data.
+- **Incomplete interferogram network.** All available Sentinel-1 acquisitions for the area were used, but the network is not fully connected: the first acquisitions (January to about mid-2025) form isolated pairs with no link to the later data. Displacements for those dates are therefore not tied to the rest of the time series, and results are most reliable for the connected period (about [month] 2025 to 1 January 2026).
+- **Single orbit direction.** Results are line-of-sight (LOS) only, with no vertical/east-west decomposition, so LOS values cannot be read directly as vertical displacement.
+- **No tropospheric correction.** Atmospheric delay may remain in the time series, so large smooth patterns (for example the broad negative area in the north) may be atmospheric or orbital rather than ground motion.
+- **Reference-point dependence.** All values are relative to one reference pixel, and its sensitivity has not yet been quantified (a second reference point has not been tested). A small local anomaly was visible near the reference pixel in the cumulative displacement map.
+- **No independent validation.** Results have not been compared with GNSS, levelling or published subsidence rates.
+- **Short record.** The connected period is under one year, so seasonal signals (for example groundwater use or atmospheric effects) cannot be separated from long-term trends, and velocities should be treated as indicative.
 
 ## Possible next steps
 
