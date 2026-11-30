@@ -81,12 +81,12 @@ python scripts/04_stats_and_figures.py velocity_polygon.tif tempcoh_polygon.tif
 
 ## Interpreting the results
 
-- Velocity is along the **line of sight**: positive = toward the satellite, negative = away from it.
-  If motion is mostly vertical, negative values indicate subsidence, but LOS is not vertical displacement
-  (a single orbit direction cannot separate vertical from east-west motion).
-- Velocity and displacement are **relative to the reference pixel**, so the choice of reference affects absolute values.
-- Pixels with low temporal coherence are masked and should not be interpreted.
-- Large, smooth patterns can be atmospheric or orbital in origin; small, sharp patterns on mountains often reflect noise (high velocity uncertainty and residue).
+- **Sign convention.** Velocity and displacement are along the **line of sight (LOS)**: positive = toward the satellite, negative = away from it. If motion is mostly vertical, negative values indicate subsidence, but LOS is not vertical displacement: a single (ascending) orbit direction cannot separate vertical from east-west motion.
+- **Relative values.** All values are relative to one **reference pixel**, so the choice of reference shifts absolute values. The scene-wide mean of -3.9 cm/yr should therefore not be read as regional subsidence; a small local anomaly near the reference pixel and atmospheric or orbital contributions may contribute to it.
+- **Masking.** Pixels with low temporal coherence should not be interpreted. Statistics quoted in Key results are computed over all valid pixels in the clipped raster and are **not** coherence-masked; maps are shown [with / without] a coherence mask.
+- **Noise level.** Residual RMS of the time series is about 5 mm on average (up to about 12 mm on single dates), so centimetre-scale signals are above the noise, while millimetre-scale differences are not reliable.
+- **Pattern size.** Large, smooth patterns (such as the broad negative area in the north) can be atmospheric or orbital in origin, because no tropospheric correction was applied. Small, sharp patterns on mountains often reflect noise (high velocity uncertainty and residue).
+- **Short record.** Velocities come from a partly disconnected network, with a continuous chain of only about 5 months (10 Aug 2025 to 13 Jan 2026), so they are indicative rates and may include seasonal effects.
 
 ## Limitations
 
