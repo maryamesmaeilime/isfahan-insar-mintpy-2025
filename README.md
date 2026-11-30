@@ -30,7 +30,7 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 |---|---|
 | Satellite | Sentinel-1A (C-band), ascending, path (relative orbit) 28, frame 102 |
 | Period | 18 Jan 2025 to 13 Jan 2026 (continuously connected only from 10 Aug 2025) |
-| Acquisitions | 23 dates |
+| Acquisitions | 21 dates |
 | Interferograms | 18 pairs, all 12-day |
 | Pair perpendicular baselines | about -138 to +220 m |
 | Spatial coherence of pairs | about 0.79 to 0.98 |
@@ -88,7 +88,7 @@ python scripts/04_stats_and_figures.py velocity_polygon.tif tempcoh_polygon.tif
 
 ## Limitations
 
-- **Incomplete interferogram network.** All available Sentinel-1 acquisitions for the area were used, but the network is not fully connected: the first acquisitions (January to about mid-2025) form isolated pairs with no link to the later data. Displacements for those dates are therefore not tied to the rest of the time series, and results are most reliable for the connected period (about [month] 2025 to 1 January 2026).
+- **Incomplete interferogram network.** All available Sentinel-1 acquisitions were used, but only 12-day pairs could be formed and the network is not fully connected. Five separate groups exist; only the chain from 10 August 2025 to 13 January 2026 (14 dates, about 5 months) is continuous. Earlier dates are not tied to it by measured pairs, so velocities are indicative and seasonal effects cannot be separated.
 - **Single orbit direction.** Results are line-of-sight (LOS) only, with no vertical/east-west decomposition, so LOS values cannot be read directly as vertical displacement.
 - **No tropospheric correction.** Atmospheric delay may remain in the time series, so large smooth patterns (for example the broad negative area in the north) may be atmospheric or orbital rather than ground motion.
 - **Reference-point dependence.** All values are relative to one reference pixel, and its sensitivity has not yet been quantified (a second reference point has not been tested). A small local anomaly is visible near the reference pixel in the cumulative displacement map.
