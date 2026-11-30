@@ -143,5 +143,4 @@ Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, U
 
 Satellite, orbit direction and track: it's in the HyP3 file names, or info.py inputs/ifgramStack.h5.
 Number of interferograms: also from info.py.
-Reference point lat/lon and the reason you chose it.
-[month] of the first connected date, and the [X] values from velocity_stats.csv. Or delete that last Key results bullet if you don't run script 04 before you apply.
+
