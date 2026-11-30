@@ -45,15 +45,34 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
 
-### Network and coherence quality
+### Interferogram network and coherence
 
-<p align="center">
-  <img src="figures/Network.png" width="420" alt="Interferogram network">
-  <img src="figures/coherence_matrix.png" width="360" alt="Coherence matrix">
-</p>
+![Interferogram network](figures/Network.png)
+![Interferogram coherence matrix](figures/coherence_matrix.png)
 
-Spatial coherence is high for nearly all pairs. The network is **not fully connected** in the first part of 2025 (see Limitations).
+High spatial coherence within individual interferograms does not connect
+acquisition dates across gaps. For quantitative cumulative displacement,
+compare two dates within the same verified connected component. The input
+date range above describes the dataset, not a continuously connected
+measurement interval.
 
+### Temporal coherence masking
+
+MintPy generated `temporalCoherence.h5` and a binary mask,
+`maskTempCoh.h5`. The installed MintPy configuration lists **0.4** as the
+default minimum temporal coherence; the cutoff used in the original run
+has not been independently verified.
+
+The velocity PNG uses the saved mask explicitly:
+
+```bash
+view.py velocity.h5 velocity -u cm -m maskTempCoh.h5 --save -o velocity_masked.png
+```
+
+This masks the **display only**. The velocity GeoTIFF was clipped to the
+study polygon but was not coherence-masked. The reported statistics are
+from that unmasked GeoTIFF. High temporal coherence indicates a more
+consistent time-series solution, not proof that a pixel is stationary.
 ## Method
 
 1. **Study area and subset.** The study-area polygon (QGIS, EPSG:4326) was converted to a bounding box plus a 0.02° buffer (`scripts/01_bbox_from_polygon.sh`). The processed scene is about 84 × 62 km, with 80 m pixels in WGS 84 / UTM zone 39N.
