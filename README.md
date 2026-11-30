@@ -13,11 +13,12 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 
 ## Key results
 
-- Cumulative LOS displacement over the period ranges from about **-12 cm to +5 cm** (relative to the reference pixel).
+## Key results
+
+- Over the processed scene (about 84 × 62 km, 80 m pixels), LOS velocity relative to the reference pixel ranges from **-11.7 to +7.2 cm/yr**, with a mean of **-3.9 cm/yr** and a standard deviation of **2.3 cm/yr** (all valid pixels, no coherence mask applied to these statistics).
 - The strongest negative (away-from-satellite) signal is a broad, smooth area in the **north** of the scene, with smaller negative patches in the centre-west. Positive values dominate the **southern mountainous areas** and parts of the east.
-- The broad north signal may include atmospheric or orbital contributions, because no tropospheric correction was applied (see Limitations), so it is **not** interpreted here as confirmed subsidence.
-- Estimated mean velocity (MintPy `velocity`) spans roughly **-12 to +7 cm/yr** on the colour scale, with velocity uncertainty up to about 2 cm/yr and higher residuals over mountainous, low-quality pixels.
-- Within the study polygon: median LOS velocity **[X] cm/yr**, coherence-weighted mean **[X] cm/yr**, **[X] %** of coherent pixels moving away from the satellite by more than 1 cm/yr (see `results/velocity_stats.csv`).
+- Because velocities are relative to one reference pixel, the scene-wide negative mean mainly reflects the reference choice and possible atmospheric/orbital contributions (no tropospheric correction applied); it is **not** interpreted as regional subsidence.
+- Velocities are estimated from a short, partly disconnected record, so they are indicative only (see Limitations).
 
 <p align="center">
   <img src="figures/velocity.png" width="800" alt="MintPy velocity, velocity uncertainty, intercept and residue">
