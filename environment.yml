@@ -1,0 +1,12 @@
+name: mintpy
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - mintpy
+  - gdal
+  - rasterio
+  - numpy
+  - pandas
+  - matplotlib
+  - geopandas

@@ -1,0 +1,11 @@
+# Large / raw data: do not commit
+*.zip
+*.h5
+*.he5
+inputs/
+pic/
+hyp3/
+# Python / OS
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
