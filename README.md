@@ -7,7 +7,7 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 (coherence masking, velocity classes, statistics).
 
 <p align="center">
-  <img src="figures/velocity_map.png" width="520" alt="LOS velocity map, Isfahan">
+  <img src="figures/velocity.png" width="520" alt="LOS velocity map, Isfahan">
 </p>
 
 ## Key results
