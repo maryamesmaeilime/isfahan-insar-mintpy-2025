@@ -28,14 +28,14 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 
 | Item | Value |
 |---|---|
-| Satellite | Sentinel-1 [A/B/C], [ascending/descending], track/path [N] |
+| Satellite | Sentinel-1A (C-band), ascending, path (relative orbit) 28, frame 102 |
 | Period | 30 Jan 2025 to 1 Jan 2026 |
 | Acquisitions | 21 dates |
 | Interferograms | 18 pairs (from `info.py inputs/ifgramStack.h5`) |
 | Perpendicular baselines | about -185 to +125 m |
 | Spatial coherence of pairs | about 0.8 to 0.97 |
 | Processing | ASF HyP3 InSAR, [pixel spacing, e.g. 80 m] |
-| Software | MintPy [version], GDAL, rasterio, Python [version] |
+| Software | MintPy 1.6.4, GDAL, rasterio, Python 3.14.10 |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
