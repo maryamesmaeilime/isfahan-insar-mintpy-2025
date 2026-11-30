@@ -1,22 +1,28 @@
 # Ground movement in Isfahan from Sentinel-1 InSAR (MintPy)
 
 Small-baseline InSAR time-series analysis of line-of-sight (LOS) ground motion over
-[Isfahan cityand sorounding], Iran, from **30 January 2025 to 1 January 2026**,
+Isfahan city and its surroundings, Iran, from **30 January 2025 to 1 January 2026**,
 using Sentinel-1 interferograms from ASF HyP3 and [MintPy](https://github.com/insarlab/MintPy).
 The repository contains the full, reproducible workflow plus a Python post-processing step
 (coherence masking, velocity classes, statistics).
 
 <p align="center">
-  <img src="figures/velocity.png" width="520" alt="LOS velocity map, Isfahan">
+  <img src="figures/cumulative_displacement.png" width="620" alt="Cumulative LOS displacement, 30 Jan 2025 to 1 Jan 2026">
 </p>
+<p align="center"><em>Cumulative LOS displacement (cm) from 30 Jan 2025 to 1 Jan 2026, relative to the reference pixel (black square). Negative = away from the satellite.</em></p>
 
 ## Key results
 
-> Fill in after running `scripts/04_stats_and_figures.py` (see `results/velocity_stats.csv`).
+- Cumulative LOS displacement over the period ranges from about **-12 cm to +5 cm** (relative to the reference pixel).
+- The strongest negative (away-from-satellite) signal is a broad, smooth area in the **north** of the scene, with smaller negative patches in the centre-west. Positive values dominate the **southern mountainous areas** and parts of the east.
+- The broad north signal may include atmospheric or orbital contributions, because no tropospheric correction was applied (see Limitations), so it is **not** interpreted here as confirmed subsidence.
+- Estimated mean velocity (MintPy `velocity`) spans roughly **-12 to +7 cm/yr** on the colour scale, with velocity uncertainty up to about 2 cm/yr and higher residuals over mountainous, low-quality pixels.
+- Within the study polygon: median LOS velocity **[X] cm/yr**, coherence-weighted mean **[X] cm/yr**, **[X] %** of coherent pixels moving away from the satellite by more than 1 cm/yr (see `results/velocity_stats.csv`).
 
-- Median LOS velocity inside the study polygon: **[X] cm/yr**; coherence-weighted mean: **[X] cm/yr**.
-- **[X] %** of coherent pixels move away from the satellite by more than 1 cm/yr; **[X] %** by more than 3 cm/yr.
-- Strongest signal in **[district / area]**, up to **[X] cm/yr**.
+<p align="center">
+  <img src="figures/velocity.png" width="800" alt="MintPy velocity, velocity uncertainty, intercept and residue">
+</p>
+<p align="center"><em>MintPy outputs: velocity (m/yr), velocity standard deviation, intercept, intercept standard deviation and residue.</em></p>
 
 ## Data
 
@@ -24,12 +30,24 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 |---|---|
 | Satellite | Sentinel-1 [A/B/C], [ascending/descending], track/path [N] |
 | Period | 30 Jan 2025 to 1 Jan 2026 |
-| Interferograms | [N] pairs, [N] acquisition dates |
+| Acquisitions | 21 dates |
+| Interferograms | [N] pairs (from `info.py inputs/ifgramStack.h5`) |
+| Perpendicular baselines | about -185 to +125 m |
+| Spatial coherence of pairs | about 0.8 to 0.97 |
 | Processing | ASF HyP3 InSAR, [pixel spacing, e.g. 80 m] |
 | Software | MintPy [version], GDAL, rasterio, Python [version] |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
+
+### Network and coherence quality
+
+<p align="center">
+  <img src="figures/network.png" width="420" alt="Interferogram network">
+  <img src="figures/coherence_matrix.png" width="360" alt="Coherence matrix">
+</p>
+
+Spatial coherence is high for nearly all pairs. The network is **not fully connected** in the first part of 2025 (see Limitations).
 
 ## Method
 
@@ -63,15 +81,16 @@ python scripts/04_stats_and_figures.py velocity_polygon.tif tempcoh_polygon.tif
 - Velocity is along the **line of sight**: positive = toward the satellite, negative = away from it.
   If motion is mostly vertical, negative values indicate subsidence, but LOS is not vertical displacement
   (a single orbit direction cannot separate vertical from east-west motion).
-- Velocity is **relative to the reference point**, so the choice of reference affects absolute values.
+- Velocity and displacement are **relative to the reference pixel**, so the choice of reference affects absolute values.
 - Pixels with low temporal coherence are masked and should not be interpreted.
+- Large, smooth patterns can be atmospheric or orbital in origin; small, sharp patterns on mountains often reflect noise (high velocity uncertainty and residue).
 
 ## Limitations
 
 - **Incomplete interferogram network.** All available Sentinel-1 acquisitions for the area were used, but the network is not fully connected: the first acquisitions (January to about mid-2025) form isolated pairs with no link to the later data. Displacements for those dates are therefore not tied to the rest of the time series, and results are most reliable for the connected period (about [month] 2025 to 1 January 2026).
 - **Single orbit direction.** Results are line-of-sight (LOS) only, with no vertical/east-west decomposition, so LOS values cannot be read directly as vertical displacement.
 - **No tropospheric correction.** Atmospheric delay may remain in the time series, so large smooth patterns (for example the broad negative area in the north) may be atmospheric or orbital rather than ground motion.
-- **Reference-point dependence.** All values are relative to one reference pixel, and its sensitivity has not yet been quantified (a second reference point has not been tested). A small local anomaly was visible near the reference pixel in the cumulative displacement map.
+- **Reference-point dependence.** All values are relative to one reference pixel, and its sensitivity has not yet been quantified (a second reference point has not been tested). A small local anomaly is visible near the reference pixel in the cumulative displacement map.
 - **No independent validation.** Results have not been compared with GNSS, levelling or published subsidence rates.
 - **Short record.** The connected period is under one year, so seasonal signals (for example groundwater use or atmospheric effects) cannot be separated from long-term trends, and velocities should be treated as indicative.
 
@@ -79,6 +98,7 @@ python scripts/04_stats_and_figures.py velocity_polygon.tif tempcoh_polygon.tif
 
 - Add the opposite orbit direction and decompose LOS into vertical and east-west components.
 - Apply tropospheric correction (ERA5) and compare.
+- Test a second reference point and report the difference.
 - Compare with Sentinel-2 vegetation indices (NDVI).
 
 ## Repository structure
@@ -95,3 +115,10 @@ figures/     maps and plots
 
 Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, University of Florence.
 [LinkedIn / email]
+
+What still needs filling in (search for [ in the file):
+
+Satellite, orbit direction and track: it's in the HyP3 file names, or info.py inputs/ifgramStack.h5.
+Number of interferograms: also from info.py.
+Reference point lat/lon and the reason you chose it.
+[month] of the first connected date, and the [X] values from velocity_stats.csv. Or delete that last Key results bullet if you don't run script 04 before you apply.
