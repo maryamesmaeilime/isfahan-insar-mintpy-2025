@@ -35,7 +35,7 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 | Pair perpendicular baselines | about -138 to +220 m |
 | Spatial coherence of pairs | about 0.79 to 0.98 |
 | Processing | ASF HyP3 InSAR, 80 m pixel spacing |
-| Software | MintPy 1.6.4, GDAL, rasterio, Python 3.14.10 |
+| Software | MintPy 1.6.4, GDAL 3.13.3, Python 3.14.10 |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
