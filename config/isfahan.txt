@@ -1,1 +1,20 @@
+## MintPy template: Isfahan, Sentinel-1 (ASF HyP3 products), 30 Jan 2025 - 1 Jan 2026
+## Replace YOURNAME with your user name (or edit the paths to your own data folder).
 
+## Loading
+mintpy.load.processor      = hyp3
+mintpy.load.unwFile        = /Users/YOURNAME/isfahan/hyp3/*/*_unw_phase.tif
+mintpy.load.corFile        = /Users/YOURNAME/isfahan/hyp3/*/*_corr.tif
+mintpy.load.connCompFile   = /Users/YOURNAME/isfahan/hyp3/*/*_conncomp.tif
+mintpy.load.demFile        = /Users/YOURNAME/isfahan/hyp3/*/*_dem.tif
+mintpy.load.incAngleFile   = /Users/YOURNAME/isfahan/hyp3/*/*_lv_theta.tif
+mintpy.load.azAngleFile    = /Users/YOURNAME/isfahan/hyp3/*/*_lv_phi.tif
+mintpy.load.waterMaskFile  = /Users/YOURNAME/isfahan/hyp3/*/*_water_mask.tif
+
+## Subset (S:N,W:E in decimal degrees): bounding box of the polygon + ~0.02 deg buffer
+mintpy.subset.lalo         = 32.56:32.72,51.58:51.77
+
+## Processing
+mintpy.compute.cluster     = no
+mintpy.reference.lalo      = 32.60,51.62
+mintpy.troposphericDelay.method = no
