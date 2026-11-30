@@ -33,6 +33,8 @@ The repository contains the full, reproducible workflow plus a Python post-proce
 | Period | 30 Jan 2025 to 1 Jan 2026 |
 | Acquisitions | 21 dates |
 | Interferograms | 18 pairs (from `info.py inputs/ifgramStack.h5`) |
+| Pixel spacing / CRS | 80 m, WGS 84 / UTM zone 39N (EPSG:32639) |
+| Area | about 84 × 62 km around Isfahan |
 | Perpendicular baselines | about -185 to +125 m |
 | Spatial coherence of pairs | about 0.8 to 0.97 |
 | Processing | ASF HyP3 InSAR, [pixel spacing, e.g. 80 m] |
