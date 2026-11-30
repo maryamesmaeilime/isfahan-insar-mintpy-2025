@@ -43,7 +43,7 @@ The raw HyP3 products and MintPy `.h5` files are not stored here because of thei
 ### Network and coherence quality
 
 <p align="center">
-  <img src="figures/network.png" width="420" alt="Interferogram network">
+  <img src="figures/Network.png" width="420" alt="Interferogram network">
   <img src="figures/coherence_matrix.png" width="360" alt="Coherence matrix">
 </p>
 
