@@ -1,7 +1,7 @@
 # Ground movement in Isfahan from Sentinel-1 InSAR (MintPy)
 
 Small-baseline InSAR time-series analysis of line-of-sight (LOS) ground motion over
-[AREA NAME, e.g. Isfahan city / Isfahan plain], Iran, from **30 January 2025 to 1 January 2026**,
+[Isfahan cityand sorounding], Iran, from **30 January 2025 to 1 January 2026**,
 using Sentinel-1 interferograms from ASF HyP3 and [MintPy](https://github.com/insarlab/MintPy).
 The repository contains the full, reproducible workflow plus a Python post-processing step
 (coherence masking, velocity classes, statistics).
