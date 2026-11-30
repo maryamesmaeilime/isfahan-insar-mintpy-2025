@@ -1,17 +1,25 @@
 #!/usr/bin/env bash
-# Load HyP3 products, check the stack, then run the full MintPy workflow.
-# Run from the folder that contains your template (e.g. ~/isfahan/mintpy).
-# Prerequisite: HyP3 zips unzipped into ~/isfahan/hyp3/  (for f in *.zip; do unzip -n "$f"; done)
+# Usage: bash /path/to/repo/scripts/02_run_mintpy.sh [template]
 set -euo pipefail
-TEMPLATE="${1:-isfahan.txt}"
 
-rm -rf inputs   # only needed if you loaded before
+TEMPLATE="${1:-isfahan.txt}"
+if [[ ! -f "$TEMPLATE" ]]; then
+  printf 'Template not found: %s\n' "$TEMPLATE" >&2
+  exit 1
+fi
+
 smallbaselineApp.py "$TEMPLATE" --dostep load_data
 
-# Quick checks: dimensions, network connectivity, reference point inside the crop
 info.py inputs/ifgramStack.h5
 plot_network.py inputs/ifgramStack.h5
 view.py inputs/ifgramStack.h5 coherence-1
 
-# Full processing
-smallbaselineApp.py "$TEMPLATE"
+echo "Review the crop, network connectivity, and reference pixel before continuing."
+echo "A coherence mask does not resolve gaps between disconnected date groups."
+
+answer=""
+read -r -p "Run the full MintPy workflow? [y/N] " answer || true
+case "$answer" in
+  y|Y|yes|YES) smallbaselineApp.py "$TEMPLATE" ;;
+  *) echo "Stopped after loading and inspection." ;;
+esac
