@@ -54,7 +54,7 @@ Spatial coherence is high for nearly all pairs. The network is **not fully conne
 1. **Study area and subset.** The study-area polygon (QGIS, EPSG:4326) was converted to a bounding box plus a 0.02° buffer (`scripts/01_bbox_from_polygon.sh`). The processed scene is about 84 × 62 km, with 80 m pixels in WGS 84 / UTM zone 39N.
 2. **Data and loading.** 23 Sentinel-1A acquisitions (ascending, path 28, frame 102) from 18 Jan 2025 to 13 Jan 2026 and 18 ASF HyP3 interferograms (all 12-day pairs) were loaded with a spatial subset (`config/isfahan.txt`).
 3. **Quality checks.** Network, pair coherence (0.79 to 0.98), perpendicular baselines and residual RMS (1.7 to 11.9 mm, mean about 5 mm) were inspected. The network was found to be only partly connected (see Limitations).
-4. **Time-series processing.** The `smallbaselineApp.py` workflow was run: network inversion, reference point at **[32.60, 51.62]** (chosen because [reason]), DEM error correction and velocity estimation. Tropospheric correction was **not** applied.
+4. **Time-series processing.** The `smallbaselineApp.py` workflow was run: network inversion, reference point at **[32.60, 51.62]** (Sofeh mountain]), DEM error correction and velocity estimation. Tropospheric correction was **not** applied.
 5. **Export and clipping.** Velocity and temporal coherence were exported to GeoTIFF and clipped to the polygon (`scripts/03_export_and_clip.sh`).
 6. **Statistics.** Summary statistics of the clipped velocity raster were computed with `gdalinfo -stats` (m/yr converted to cm/yr). These statistics are **not** coherence-masked. `scripts/04_stats_and_figures.py` is provided as an optional extension for masked statistics, velocity classes and figures.
 
