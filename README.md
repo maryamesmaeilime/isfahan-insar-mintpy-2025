@@ -93,41 +93,30 @@ consistent time-series solution, not proof that a pixel is stationary.
 
 ## Reproduce
 
+From the repository root, create and activate the environment:
+
 ```bash
-conda env create -f environment.yml && conda activate mintpy
-
-# 1. bounding box -> paste into config/isfahan.txt
-bash scripts/01_bbox_from_polygon.sh data/polygon.geojson
-
-# 2. unzip HyP3 products, then load + run MintPy (from your MintPy working folder)
-cd ~/isfahan/hyp3 && for f in *.zip; do unzip -n "$f"; done
-cd ~/isfahan/mintpy && bash /path/to/repo/scripts/02_run_mintpy.sh isfahan.txt
-
-# 3. export + clip
-bash /path/to/repo/scripts/03_export_and_clip.sh /path/to/repo/data/polygon.geojson
-
-# 4. statistics and figures (run from the repo root)
-python scripts/04_stats_and_figures.py velocity_polygon.tif tempcoh_polygon.tif
+conda env create -f environment.yml
+conda activate mintpy
 ```
 
-## Interpreting the results
-
-- **Sign convention.** Velocity and displacement are along the **line of sight (LOS)**: positive = toward the satellite, negative = away from it. If motion is mostly vertical, negative values indicate subsidence, but LOS is not vertical displacement: a single (ascending) orbit direction cannot separate vertical from east-west motion.
-- **Relative values.** All values are relative to one **reference pixel**, so the choice of reference shifts absolute values. The scene-wide mean of -3.9 cm/yr should therefore not be read as regional subsidence; a small local anomaly near the reference pixel and atmospheric or orbital contributions may contribute to it.
-- **Masking.** Pixels with low temporal coherence should not be interpreted. Statistics quoted in Key results are computed over all valid pixels in the clipped raster and are **not** coherence-masked; maps are shown [with / without] a coherence mask.
-- **Noise level.** Residual RMS of the time series is about 5 mm on average (up to about 12 mm on single dates), so centimetre-scale signals are above the noise, while millimetre-scale differences are not reliable.
-- **Pattern size.** Large, smooth patterns (such as the broad negative area in the north) can be atmospheric or orbital in origin, because no tropospheric correction was applied. Small, sharp patterns on mountains often reflect noise (high velocity uncertainty and residue).
-- **Short record.** Velocities come from a partly disconnected network, with a continuous chain of only about 5 months (10 Aug 2025 to 13 Jan 2026), so they are indicative rates and may include seasonal effects.
+Run the workflow with the processed HyP3 products, not the original
+Sentinel-1 SLC ZIPs. Large input ZIPs and intermediate MintPy HDF5 files
+are not included in this repository.
 
 ## Limitations
 
-- **Incomplete interferogram network.** All available Sentinel-1 acquisitions were used, but only 12-day pairs could be formed and the network is not fully connected. Five separate groups exist; only the chain from 10 August 2025 to 13 January 2026 (14 dates, about 5 months) is continuous. Earlier dates are not tied to it by measured pairs, so velocities are indicative and seasonal effects cannot be separated.
-- **Single orbit direction.** Results are line-of-sight (LOS) only, with no vertical/east-west decomposition, so LOS values cannot be read directly as vertical displacement.
-- **No tropospheric correction.** Atmospheric delay may remain in the time series, so large smooth patterns (for example the broad negative area in the north) may be atmospheric or orbital rather than ground motion.
-- **Reference-point dependence.** All values are relative to one reference pixel, and its sensitivity has not yet been quantified (a second reference point has not been tested). A small local anomaly is visible near the reference pixel in the cumulative displacement map.
-- **No independent validation.** Results have not been compared with GNSS, levelling or published subsidence rates.
-- **Short record.** The connected period is under one year, so seasonal signals (for example groundwater use or atmospheric effects) cannot be separated from long-term trends, and velocities should be treated as indicative.
-
+- **Network gaps:** Interferograms do not independently constrain
+  displacement between disconnected date groups. Temporal coherence
+  masking does not resolve this.
+- **Single viewing geometry:** LOS measurements do not separate vertical
+  and horizontal motion.
+- **Atmospheric effects:** No tropospheric correction was applied. Broad,
+  smooth patterns may include atmospheric or orbital effects.
+- **Reference and validation:** Results are relative to Sofeh. Reference
+  sensitivity has not been tested, and the results have not been validated
+  with GNSS or levelling.
+  
 ## Possible next steps
 
 - Add the opposite orbit direction and decompose LOS into vertical and east-west components.
