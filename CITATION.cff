@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite it as below."
+title: "Sentinel-1 InSAR ground-motion screening in Isfahan (MintPy workflow)"
+authors:
+  - family-names: Esmaeili
+    given-names: Maryam
+    affiliation: "University of Florence"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/maryamesmaeilime/isfahan-insar-mintpy-2025"
+keywords: [InSAR, MintPy, Sentinel-1, ground deformation, Isfahan]
