@@ -146,7 +146,7 @@ figures/     maps and plots
 ## License and contact
 
 Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, University of Florence.
-- LinkedIn: [maryam-esmaeili](https://www.linkedin.com/in/maryam-esmaeili-6753b6328/)
+- LinkedIn: [Maryam Esmaeili](https://www.linkedin.com/in/maryam-esmaeili-6753b6328/)
 - Email: [maryam.esmaeili@unifi.it](mailto:maryam.esmaeili@unifi.it)
 
 
