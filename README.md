@@ -141,6 +141,4 @@ Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, U
 - Email: [maryam.esmaeili@unifi.it](mailto:maryam.esmaeili@unifi.it)
 
 
-Satellite, orbit direction and track: it's in the HyP3 file names, or info.py inputs/ifgramStack.h5.
-Number of interferograms: also from info.py.
 
