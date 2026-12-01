@@ -34,13 +34,16 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 ## Data
 
 | Item | Description |
+| Item | Description |
 |---|---|
-| Input | Sentinel-1A ascending interferograms from ASF HyP3 |
-| Input date range | 18 January 2025 to 13 January 2026 |
+| Input | Sentinel-1A ascending interferograms from ASF HyP3 (path 28, frame 102, IW) |
+| Input date range | 18 January 2025 to 13 January 2026 (23 acquisitions) |
 | Interferograms | 18 input pairs, each with a 12-day separation |
+| Pair quality | spatial coherence about 0.79 to 0.98; perpendicular baselines about -138 to +220 m; residual RMS 1.7 to 11.9 mm (mean about 5 mm) |
 | Processing grid | 80 m pixel spacing, WGS 84 / UTM zone 39N |
 | Reference | Sofeh reference pixel; stability not independently verified |
 | Tropospheric correction | Not applied |
+| Software | MintPy 1.6.4, GDAL , rasterio , Python 3.14.10 |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
