@@ -18,7 +18,7 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 - In the clipped velocity raster, LOS velocity ranges from −11.7 to +7.2 cm/year, with a mean of −3.9 cm/year and a standard deviation of 2.3 cm/year. These statistics describe all valid pixels in the clipped raster; they do not use the temporal coherence mask shown in the figure.
 - The velocity map shows a broad negative LOS signal in the north and smaller negative patches in the centre-west. These are candidates for follow-up, not confirmed ground deformation.
 - The interferogram network is not fully connected and the record is short, so the full-stack velocity is exploratory and indicative only (see Limitations). The scene-wide mean is relative to Sofeh and should not be interpreted as a regional subsidence rate.
-- 
+  
 <p align="center">
   <img src="figures/velocity.png" width="800" alt="MintPy velocity, velocity uncertainty, intercept and residue">
 </p>
