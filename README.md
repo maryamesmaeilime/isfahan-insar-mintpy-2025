@@ -27,7 +27,6 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 ## Data
 
 | Item | Description |
-| Item | Description |
 |---|---|
 | Input | Sentinel-1A ascending interferograms from ASF HyP3 (path 28, frame 102, IW) |
 | Input date range | 18 January 2025 to 13 January 2026 (23 acquisitions) |
