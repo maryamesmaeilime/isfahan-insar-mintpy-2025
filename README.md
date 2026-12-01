@@ -101,6 +101,20 @@ From the repository root, create and activate the environment:
 ```bash
 conda env create -f environment.yml
 conda activate mintpy
+# 1. bounding box -> paste into config/isfahan.txt
+bash scripts/01_bbox_from_polygon.sh data/polygon.geojson
+
+# 2. from your MintPy working folder: load, inspect, then run
+bash /path/to/repo/scripts/02_run_mintpy.sh isfahan.txt
+
+# 3. from the same folder: masked velocity figure
+view.py velocity.h5 velocity -u cm -m maskTempCoh.h5 --save -o velocity_masked.png
+
+# 4. export + clip
+bash /path/to/repo/scripts/03_export_and_clip.sh /path/to/repo/data/polygon.geojson
+
+# 5. optional masked statistics (from the repo root)
+python scripts/04_stats_and_figures.py ~/Isfahan/figures/velocity_polygon.tif ~/Isfahan/figures/tempcoh_polygon.tif
 ```
 
 Run the workflow with the processed HyP3 products, not the original
