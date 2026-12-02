@@ -1,5 +1,7 @@
 # Sentinel-1 InSAR ground-motion screening in Isfahan
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24746883.svg)](https://doi.org/10.5281/zenodo.24746883)
+
 This project uses Sentinel-1 interferograms processed by ASF HyP3 and a
 small-baseline time-series workflow in MintPy to examine line-of-sight (LOS)
 ground motion in Isfahan, Iran. The workflow includes interferogram network
