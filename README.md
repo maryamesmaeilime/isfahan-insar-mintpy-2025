@@ -1,4 +1,3 @@
-
 # Sentinel-1 InSAR ground-motion screening in Isfahan
 
 This project uses Sentinel-1 interferograms processed by ASF HyP3 and a
@@ -12,14 +11,12 @@ checks, temporal coherence masking for display, and GeoTIFF export for QGIS.
 MintPy's temporal coherence mask was applied to this figure. Negative values
 indicate motion away from the satellite, not necessarily vertical subsidence.*
 
-
 ## Key results
-
 
 - In the clipped velocity raster, LOS velocity ranges from −11.7 to +7.2 cm/year, with a mean of −3.9 cm/year and a standard deviation of 2.3 cm/year. These statistics describe all valid pixels in the clipped raster; they do not use the temporal coherence mask shown in the figure.
 - The velocity map shows a broad negative LOS signal in the north and smaller negative patches in the centre-west. These are candidates for follow-up, not confirmed ground deformation.
 - The interferogram network is not fully connected and the record is short, so the full-stack velocity is exploratory and indicative only (see Limitations). The scene-wide mean is relative to Sofeh and should not be interpreted as a regional subsidence rate.
-  
+
 <p align="center">
   <img src="figures/velocity.png" width="800" alt="MintPy velocity, velocity uncertainty, intercept and residue">
 </p>
@@ -29,14 +26,14 @@ indicate motion away from the satellite, not necessarily vertical subsidence.*
 
 | Item | Description |
 |---|---|
-| Input | Sentinel-1A ascending interferograms from ASF HyP3 (path 28, frame 102, IW) |
+| Input | Sentinel-1A ascending interferograms from ASF HyP3 On Demand (path 28, frame 102, IW) |
 | Input date range | 18 January 2025 to 13 January 2026 (23 acquisitions) |
-| Interferograms | 18 input pairs, each with a 12-day separation |
-| Pair quality | spatial coherence about 0.79 to 0.98; perpendicular baselines about -138 to +220 m; residual RMS 1.7 to 11.9 mm (mean about 5 mm) |
+| Interferograms | 18 pairs, each with a 12-day separation |
+| Pair quality | Spatial coherence about 0.79 to 0.98; perpendicular baselines about −138 to +220 m; residual RMS 1.7 to 11.9 mm (mean about 5 mm) |
 | Processing grid | 80 m pixel spacing, WGS 84 / UTM zone 39N |
 | Reference | Sofeh reference pixel; stability not independently verified |
 | Tropospheric correction | Not applied |
-| Software | MintPy 1.6.4, GDAL 3.13.3 , rasterio , Python 3.14.10 |
+| Software | MintPy 1.6.4, GDAL 3.13.3, rasterio (see `environment.yml`), Python 3.14.10 |
 
 Contains modified Copernicus Sentinel data 2025, processed by ASF HyP3 (https://hyp3-docs.asf.alaska.edu/).
 The raw HyP3 products and MintPy `.h5` files are not stored here because of their size.
@@ -46,11 +43,16 @@ The raw HyP3 products and MintPy `.h5` files are not stored here because of thei
 ![Interferogram network](figures/Network.png)
 ![Interferogram coherence matrix](figures/coherence_matrix.png)
 
+All 18 pairs are 12-day pairs. From the pair list, they form separate date
+groups: 18 and 30 Jan 2025; 31 Mar and 12 Apr; 30 May and 11 Jun; 5, 17 and
+29 Jul; and one continuous chain of 14 dates from 10 Aug 2025 to 13 Jan 2026.
+No pair connects 29 Jul to 10 Aug.
+
 High spatial coherence within individual interferograms does not connect
 acquisition dates across gaps. For quantitative cumulative displacement,
-compare two dates within the same verified connected component. The input
-date range above describes the dataset, not a continuously connected
-measurement interval.
+compare two dates within the same connected group. The input date range
+above describes the dataset, not a continuously connected measurement
+interval.
 
 ### Temporal coherence masking
 
@@ -74,8 +76,8 @@ consistent time-series solution, not proof that a pixel is stationary.
 
 1. Define the study polygon in QGIS and compute a rectangular loading subset
    with `scripts/01_bbox_from_polygon.sh`.
-2. Download the processed ASF HyP3 interferograms, extract the products,
-   and update the input paths in `config/isfahan.txt`.
+2. Request InSAR pairs through ASF HyP3 On Demand, download the processed
+   products, extract them, and update the input paths in `config/isfahan.txt`.
 3. Load the interferograms and inspect the network, pair coherence,
    perpendicular baselines, and reference location. Run the MintPy
    time-series workflow using `scripts/02_run_mintpy.sh`.
@@ -94,6 +96,11 @@ From the repository root, create and activate the environment:
 ```bash
 conda env create -f environment.yml
 conda activate mintpy
+```
+
+Then run the steps:
+
+```bash
 # 1. bounding box -> paste into config/isfahan.txt
 bash scripts/01_bbox_from_polygon.sh data/polygon.geojson
 
@@ -116,19 +123,25 @@ are not included in this repository.
 
 ## Limitations
 
-- **Network gaps:** Interferograms do not independently constrain
-  displacement between disconnected date groups. Temporal coherence
-  masking does not resolve this.
-- **Single viewing geometry:** LOS measurements do not separate vertical
-  and horizontal motion.
+- **Network gaps:** Only 12-day pairs were available, and they form five
+  separate date groups; only the chain from 10 Aug 2025 to 13 Jan 2026
+  (14 dates, about 5 months) is continuous. Interferograms do not
+  independently constrain displacement between disconnected groups, and
+  temporal coherence masking does not resolve this.
+- **Short record:** The continuous period is under one year, so seasonal
+  signals cannot be separated from long-term trends and velocities are
+  indicative only.
+- **Single viewing geometry:** LOS measurements from one ascending track do
+  not separate vertical and horizontal motion.
 - **Atmospheric effects:** No tropospheric correction was applied. Broad,
   smooth patterns may include atmospheric or orbital effects.
 - **Reference and validation:** Results are relative to Sofeh. Reference
   sensitivity has not been tested, and the results have not been validated
   with GNSS or levelling.
-  
+
 ## Possible next steps
 
+- Request additional HyP3 pairs (for example 24- or 36-day) to connect the date groups.
 - Add the opposite orbit direction and decompose LOS into vertical and east-west components.
 - Apply tropospheric correction (ERA5) and compare.
 - Test a second reference point and report the difference.
@@ -146,9 +159,7 @@ figures/     maps and plots
 
 ## License and contact
 
-Code: MIT License. Author: Maryam, PhD candidate, Earth and Planetary Science, University of Florence.
+Code: MIT License. Author: Maryam Esmaeili, PhD candidate, Earth and Planetary Science, University of Florence.
+
 - LinkedIn: [Maryam Esmaeili](https://www.linkedin.com/in/maryam-esmaeili-6753b6328/)
 - Email: [maryam.esmaeili@unifi.it](mailto:maryam.esmaeili@unifi.it)
-
-
-
