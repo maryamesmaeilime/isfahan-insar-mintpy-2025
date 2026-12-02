@@ -10,3 +10,4 @@ date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/maryamesmaeilime/isfahan-insar-mintpy-2025"
 keywords: [InSAR, MintPy, Sentinel-1, ground deformation, Isfahan]
+doi: 10.5281/zenodo.24746883
